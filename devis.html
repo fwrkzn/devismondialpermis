@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Devis — Zerosix Agency × Mondial Permis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Source+Serif+4:ital,wght@1,400;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --black: #000;
+  --white: #fff;
+  --green: #1DF06A;
+  --green-text: #0B9B3F;
+  --gray-100: #f5f5f5;
+  --gray-200: #e5e5e5;
+  --gray-300: #d4d4d4;
+  --gray-400: #a3a3a3;
+  --gray-500: #737373;
+  --gray-600: #525252;
+  --gray-700: #404040;
+  --gray-800: #262626;
+  --gray-900: #171717;
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--white);
+  color: var(--black);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.serif { font-family: 'Source Serif 4', Georgia, serif; font-style: italic; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 60px 24px;
+  position: relative;
+  background: var(--black);
+  color: var(--white);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 40%, rgba(29,240,106,0.06) 0%, transparent 50%),
+              radial-gradient(circle at 70% 60%, rgba(29,240,106,0.04) 0%, transparent 50%);
+  animation: aurora 20s ease-in-out infinite alternate;
+}
+
+@keyframes aurora {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(-5%, 3%) rotate(3deg); }
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--gray-400);
+  margin-bottom: 48px;
+  position: relative;
+  z-index: 1;
+  backdrop-filter: blur(10px);
+  animation: fadeUp 0.8s ease-out;
+}
+
+.hero-badge .dot {
+  width: 6px; height: 6px;
+  background: var(--green);
+  border-radius: 50%;
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+.hero h1 {
+  font-size: clamp(42px, 7vw, 80px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  position: relative;
+  z-index: 1;
+  animation: fadeUp 0.8s ease-out 0.1s both;
+}
+
+.hero h1 .accent {
+  color: var(--green);
+}
+
+.hero-sub {
+  font-size: clamp(16px, 2vw, 20px);
+  color: var(--gray-400);
+  margin-top: 24px;
+  font-weight: 400;
+  position: relative;
+  z-index: 1;
+  animation: fadeUp 0.8s ease-out 0.2s both;
+}
+
+.hero-client {
+  margin-top: 48px;
+  padding: 20px 36px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius);
+  position: relative;
+  z-index: 1;
+  animation: fadeUp 0.8s ease-out 0.3s both;
+  backdrop-filter: blur(20px);
+}
+
+.hero-client span {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gray-500);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.hero-client strong {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--gray-500);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  animation: fadeUp 0.8s ease-out 0.5s both;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.scroll-indicator .line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--gray-500), transparent);
+  animation: scroll-line 2s ease-in-out infinite;
+}
+
+@keyframes scroll-line {
+  0%, 100% { transform: scaleY(1); opacity: 1; }
+  50% { transform: scaleY(0.5); opacity: 0.3; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── SECTIONS ── */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+section {
+  padding: 120px 0;
+}
+
+.section-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--gray-500);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-label::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--gray-300);
+}
+
+.section-title {
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.section-desc {
+  font-size: 17px;
+  color: var(--gray-500);
+  max-width: 600px;
+  line-height: 1.7;
+  margin-bottom: 60px;
+}
+
+/* ── WEBSITE SECTION ── */
+#website { background: var(--white); }
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1px;
+  background: var(--gray-200);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 48px;
+}
+
+.feature {
+  background: var(--gray-100);
+  padding: 32px 28px;
+  transition: background 0.3s;
+}
+
+.feature:hover {
+  background: var(--white);
+}
+
+.feature-icon {
+  width: 40px; height: 40px;
+  background: var(--black);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  color: var(--green);
+  font-size: 18px;
+}
+
+.feature h4 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+
+.feature p {
+  font-size: 13px;
+  color: var(--gray-500);
+  line-height: 1.6;
+}
+
+/* ── BONUS ── */
+.bonus-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 48px;
+}
+
+.bonus-card {
+  padding: 28px;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  transition: all 0.3s;
+}
+
+.bonus-card:hover {
+  border-color: var(--green);
+  box-shadow: 0 0 0 1px var(--green);
+}
+
+.bonus-card .tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--green-text);
+  background: rgba(29,240,106,0.08);
+  padding: 4px 12px;
+  border-radius: 100px;
+  margin-bottom: 16px;
+}
+
+.bonus-card h4 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.bonus-card p {
+  font-size: 13px;
+  color: var(--gray-500);
+}
+
+/* ── OPTION TOGGLE ── */
+.option-block {
+  background: var(--gray-900);
+  color: var(--white);
+  padding: 36px;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+}
+
+.option-block .info h4 {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.option-block .info p {
+  font-size: 14px;
+  color: var(--gray-400);
+}
+
+.option-block .price-tag {
+  font-size: 14px;
+  color: var(--gray-400);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.option-block .price-tag strong {
+  color: var(--white);
+  font-size: 20px;
+}
+
+/* Toggle switch */
+.toggle-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.toggle {
+  position: relative;
+  width: 52px;
+  height: 28px;
+  cursor: pointer;
+}
+
+.toggle input {
+  display: none;
+}
+
+.toggle .slider {
+  position: absolute;
+  inset: 0;
+  background: var(--gray-700);
+  border-radius: 100px;
+  transition: background 0.3s;
+}
+
+.toggle .slider::before {
+  content: '';
+  position: absolute;
+  width: 22px; height: 22px;
+  left: 3px; top: 3px;
+  background: var(--white);
+  border-radius: 50%;
+  transition: transform 0.3s;
+}
+
+.toggle input:checked + .slider {
+  background: var(--green);
+}
+
+.toggle input:checked + .slider::before {
+  transform: translateX(24px);
+}
+
+/* ── PRICE BOX ── */
+.price-box {
+  text-align: center;
+  padding: 48px;
+  border: 2px solid var(--black);
+  border-radius: var(--radius);
+}
+
+.price-box .amount {
+  font-size: 56px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.price-box .amount sup {
+  font-size: 24px;
+  font-weight: 600;
+  vertical-align: super;
+}
+
+.price-box .label {
+  font-size: 14px;
+  color: var(--gray-500);
+  margin-top: 8px;
+}
+
+/* ── SOCIAL MEDIA SECTION ── */
+#social { background: var(--gray-100); }
+
+.packs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 48px;
+}
+
+.pack-card {
+  background: var(--white);
+  border: 2px solid var(--gray-200);
+  border-radius: var(--radius);
+  padding: 36px 28px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.pack-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--green);
+  transform: scaleX(0);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pack-card:hover {
+  border-color: var(--gray-300);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+}
+
+.pack-card.selected {
+  border-color: var(--green);
+  box-shadow: 0 0 0 1px var(--green), 0 20px 60px rgba(29,240,106,0.1);
+}
+
+.pack-card.selected::before {
+  transform: scaleX(1);
+}
+
+.pack-tier {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--gray-500);
+  margin-bottom: 12px;
+}
+
+.pack-name {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+
+.pack-price {
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 20px 0 4px;
+}
+
+.pack-price span {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--gray-500);
+}
+
+.pack-divider {
+  width: 100%;
+  height: 1px;
+  background: var(--gray-200);
+  margin: 24px 0;
+}
+
+.pack-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pack-features li {
+  font-size: 14px;
+  color: var(--gray-600);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.5;
+}
+
+.pack-features li .check {
+  color: var(--green-text);
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.pack-badge {
+  position: absolute;
+  top: 16px; right: 16px;
+  background: var(--green);
+  color: var(--black);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 4px 12px;
+  border-radius: 100px;
+}
+
+.pack-select-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px; height: 24px;
+  border: 2px solid var(--gray-300);
+  border-radius: 50%;
+  margin-top: 24px;
+  transition: all 0.3s;
+}
+
+.pack-card.selected .pack-select-indicator {
+  border-color: var(--green);
+  background: var(--green);
+}
+
+.pack-select-indicator::after {
+  content: '';
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: transparent;
+  transition: background 0.3s;
+}
+
+.pack-card.selected .pack-select-indicator::after {
+  background: var(--black);
+}
+
+.platforms {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.platforms span {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--gray-500);
+  background: var(--gray-100);
+  padding: 6px 14px;
+  border-radius: 100px;
+  border: 1px solid var(--gray-200);
+}
+
+.pack-card .platforms span {
+  background: var(--gray-100);
+}
+
+/* ── VIDEO OPTION ── */
+.video-option {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  padding: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.video-option h4 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.video-option p {
+  font-size: 13px;
+  color: var(--gray-500);
+}
+
+.video-option .cta-small {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--black);
+  border: 1px solid var(--gray-300);
+  padding: 10px 24px;
+  border-radius: 100px;
+  text-decoration: none;
+  transition: all 0.3s;
+  cursor: pointer;
+  background: transparent;
+}
+
+.video-option .cta-small:hover {
+  background: var(--black);
+  color: var(--white);
+  border-color: var(--black);
+}
+
+/* ── SUMMARY ── */
+#summary {
+  background: var(--black);
+  color: var(--white);
+}
+
+.summary-box {
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.summary-group-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gray-500);
+  padding: 20px 32px 0;
+  background: rgba(255,255,255,0.02);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 32px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  font-size: 15px;
+}
+
+.summary-row:last-child {
+  border-bottom: none;
+}
+
+.summary-row .label {
+  color: var(--gray-400);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.summary-row .value {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.summary-row .freq {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--gray-500);
+}
+
+.summary-divider {
+  height: 1px;
+  background: rgba(255,255,255,0.08);
+  margin: 0;
+}
+
+.summary-total-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+.summary-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 32px;
+  background: rgba(29,240,106,0.05);
+  border-bottom: 1px solid rgba(29,240,106,0.08);
+}
+
+.summary-total-row:last-child {
+  border-bottom: none;
+}
+
+.summary-total-row .total-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gray-300);
+}
+
+.summary-total-row .total-label .total-sublabel {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--gray-500);
+  margin-top: 2px;
+}
+
+.summary-total-row .total-value {
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  color: var(--green);
+}
+
+.summary-total-row.main-total {
+  padding: 28px 32px;
+}
+
+.summary-total-row.main-total .total-label {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.summary-total-row.main-total .total-value {
+  font-size: 32px;
+}
+
+.summary-empty {
+  text-align: center;
+  padding: 20px 32px;
+  font-size: 13px;
+  color: var(--gray-600);
+  font-style: italic;
+}
+
+.summary-note {
+  text-align: center;
+  padding: 32px;
+  font-size: 13px;
+  color: var(--gray-500);
+  line-height: 1.7;
+}
+
+.summary-note strong {
+  color: var(--white);
+}
+
+/* ── CTA ── */
+.cta-section {
+  text-align: center;
+  padding: 80px 0 40px;
+}
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--green);
+  color: var(--black);
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 18px 44px;
+  border-radius: 100px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+}
+
+.cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(29,240,106,0.3);
+}
+
+.cta-btn:active {
+  transform: translateY(0);
+}
+
+/* ── FOOTER ── */
+.footer {
+  background: var(--black);
+  color: var(--gray-500);
+  text-align: center;
+  padding: 60px 24px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.footer-brand {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.footer p {
+  font-size: 13px;
+}
+
+.footer .validity {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 8px 20px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 100px;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+
+/* ── APPROACH ── */
+#approach { background: var(--white); padding: 100px 0; }
+
+.approach-block {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.approach-block .quote {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.5;
+  color: var(--gray-800);
+  margin-bottom: 24px;
+}
+
+.approach-block .quote .highlight {
+  color: var(--green-text);
+  font-weight: 600;
+}
+
+.approach-block .author {
+  font-size: 13px;
+  color: var(--gray-400);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .packs-grid {
+    grid-template-columns: 1fr;
+  }
+  .bonus-row {
+    grid-template-columns: 1fr;
+  }
+  .option-block {
+    flex-direction: column;
+    text-align: center;
+  }
+  .summary-row {
+    padding: 16px 20px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .summary-group-label {
+    padding: 16px 20px 0;
+  }
+  .summary-total-row {
+    padding: 20px;
+  }
+  .hero { min-height: 90vh; padding: 48px 20px; }
+  section { padding: 80px 0; }
+  .features-grid { grid-template-columns: 1fr; }
+  .price-box .amount { font-size: 44px; }
+  .video-option { flex-direction: column; text-align: center; }
+}
+
+/* ── ANIMATIONS (scroll) ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Selection animation */
+@keyframes selectPulse {
+  0% { box-shadow: 0 0 0 0 rgba(29,240,106,0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(29,240,106,0); }
+  100% { box-shadow: 0 0 0 0 rgba(29,240,106,0); }
+}
+
+.pack-card.just-selected {
+  animation: selectPulse 0.6s ease-out;
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-badge">
+    <span class="dot"></span>
+    Proposition commerciale
+  </div>
+  <h1>Votre présence<br>digitale<span class="accent">.</span></h1>
+  <p class="hero-sub serif">Conception web & stratégie réseaux sociaux sur mesure</p>
+  <div class="hero-client">
+    <span>Préparé pour</span>
+    <strong>Mondial Permis</strong>
+  </div>
+  <div class="scroll-indicator" onclick="document.getElementById('website').scrollIntoView()">
+    <span>Découvrir</span>
+    <div class="line"></div>
+  </div>
+</section>
+
+<!-- ═══ WEBSITE ═══ -->
+<section id="website">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">01 — Site web</div>
+      <h2 class="section-title">Création de<br>site web</h2>
+      <p class="section-desc">
+        Un site professionnel, moderne et optimisé pour la conversion.
+        <span class="serif">Pensé pour renforcer votre image et générer de nouveaux clients.</span>
+      </p>
+    </div>
+
+    <div class="features-grid reveal">
+      <div class="feature">
+        <div class="feature-icon">✦</div>
+        <h4>Design sur mesure</h4>
+        <p>Interface épurée et professionnelle, alignée avec l'identité de votre auto-école</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">⚡</div>
+        <h4>Optimisé conversion</h4>
+        <p>Structure pensée pour maximiser les prises de contact et réservations</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">◎</div>
+        <h4>SEO optimisé</h4>
+        <p>Balises, structure et performance optimisées pour le référencement naturel</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">▣</div>
+        <h4>100% responsive</h4>
+        <p>Adaptation parfaite sur mobile, tablette et ordinateur</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">↗</div>
+        <h4>Performance</h4>
+        <p>Vitesse de chargement optimisée pour une expérience fluide</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">✉</div>
+        <h4>Formulaire de contact</h4>
+        <p>Intégration d'un formulaire pour faciliter la prise de contact</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🌍</div>
+        <h4>Multilingue</h4>
+        <p>Site disponible en jusqu'à 4 langues pour toucher un public plus large</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">☁</div>
+        <h4>Mise en ligne</h4>
+        <p>Configuration technique complète et déploiement sur votre domaine</p>
+      </div>
+    </div>
+
+    <div class="bonus-row reveal">
+      <div class="bonus-card">
+        <span class="tag">Offert</span>
+        <h4>Hébergement & maintenance</h4>
+        <p>1ère année offerte — valeur 120€/an</p>
+      </div>
+      <div class="bonus-card">
+        <span class="tag">Inclus</span>
+        <h4>5 emails professionnels</h4>
+        <p>contact@mondialpermis.be et 4 adresses supplémentaires</p>
+      </div>
+    </div>
+
+    <div class="option-block reveal" id="website-option">
+      <div class="info">
+        <h4>Création de site web</h4>
+        <p>Design sur mesure, responsive, SEO optimisé — paiement unique</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap;">
+        <div class="price-tag"><strong>799€</strong></div>
+        <div class="toggle-wrap">
+          <label class="toggle">
+            <input type="checkbox" id="toggle-website" checked onchange="updateSummary()">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-link reveal" style="margin-top:24px;text-align:center;">
+      <a href="https://mondialpermis.zerosix.be" target="_blank" style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--green-text);text-decoration:none;padding:12px 24px;border:1px solid rgba(11,155,63,0.25);border-radius:100px;transition:all 0.3s;">
+        <span style="font-size:16px;">↗</span> Voir la démo du site
+      </a>
+    </div>
+
+    <div class="option-block reveal" id="booking-option" style="margin-top:48px;">
+      <div class="info">
+        <h4>Système de réservation en ligne</h4>
+        <p>Gestion simplifiée des rendez-vous avec support technique inclus</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap;">
+        <div class="price-tag"><strong>+349€</strong> /an</div>
+        <div class="toggle-wrap">
+          <label class="toggle">
+            <input type="checkbox" id="toggle-booking" onchange="updateSummary()">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SOCIAL MEDIA ═══ -->
+<section id="social">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">02 — Réseaux sociaux</div>
+      <h2 class="section-title">Gestion de vos<br>réseaux sociaux</h2>
+      <p class="section-desc">
+        Développez votre visibilité et attirez de nouveaux élèves grâce à une stratégie de contenu adaptée.
+        <span class="serif">Instagram, TikTok & Snapchat.</span>
+      </p>
+    </div>
+
+    <div class="packs-grid reveal">
+      <!-- Essential -->
+      <div class="pack-card" data-pack="essential" data-price="349" onclick="selectPack(this)">
+        <div class="pack-tier">Tier 1</div>
+        <div class="pack-name">Essential</div>
+        <div class="platforms">
+          <span>Instagram</span>
+          <span>TikTok</span>
+          <span>Snapchat</span>
+        </div>
+        <div class="pack-price">349€ <span>/mois</span></div>
+        <div class="pack-divider"></div>
+        <ul class="pack-features">
+          <li><span class="check">✓</span> 8 publications par mois</li>
+          <li><span class="check">✓</span> Création des visuels + rédaction</li>
+          <li><span class="check">✓</span> Planification et publication</li>
+          <li><span class="check">✓</span> Optimisation des profils</li>
+        </ul>
+        <div class="pack-select-indicator"></div>
+      </div>
+
+      <!-- Pro -->
+      <div class="pack-card" data-pack="pro" data-price="549" onclick="selectPack(this)">
+        <span class="pack-badge">Populaire</span>
+        <div class="pack-tier">Tier 2</div>
+        <div class="pack-name">Pro</div>
+        <div class="platforms">
+          <span>Instagram</span>
+          <span>TikTok</span>
+          <span>Snapchat</span>
+        </div>
+        <div class="pack-price">549€ <span>/mois</span></div>
+        <div class="pack-divider"></div>
+        <ul class="pack-features">
+          <li><span class="check">✓</span> 12 publications par mois</li>
+          <li><span class="check">✓</span> 10 carrousels multi-slides</li>
+          <li><span class="check">✓</span> 2 vidéos courtes (Reels / TikTok)</li>
+          <li><span class="check">✓</span> Stratégie adaptée à la cible</li>
+          <li><span class="check">✓</span> Analyse mensuelle des performances</li>
+        </ul>
+        <div class="pack-select-indicator"></div>
+      </div>
+
+      <!-- Premium -->
+      <div class="pack-card" data-pack="premium" data-price="849" onclick="selectPack(this)">
+        <div class="pack-tier">Tier 3</div>
+        <div class="pack-name">Premium</div>
+        <div class="platforms">
+          <span>Instagram</span>
+          <span>TikTok</span>
+          <span>Snapchat</span>
+        </div>
+        <div class="pack-price">849€ <span>/mois</span></div>
+        <div class="pack-divider"></div>
+        <ul class="pack-features">
+          <li><span class="check">✓</span> 16 publications par mois</li>
+          <li><span class="check">✓</span> Contenu avancé (vidéos + carrousels)</li>
+          <li><span class="check">✓</span> Stratégie approfondie</li>
+          <li><span class="check">✓</span> Optimisation continue</li>
+          <li><span class="check">✓</span> Gestion des interactions</li>
+          <li><span class="check">✓</span> Reporting détaillé</li>
+        </ul>
+        <div class="pack-select-indicator"></div>
+      </div>
+    </div>
+
+    <div class="video-option reveal">
+      <div>
+        <h4>Tournage vidéo professionnel</h4>
+        <p>Tournage sur place pour du contenu authentique et impactant — sur devis selon besoins</p>
+      </div>
+      <button class="cta-small" onclick="alert('Contactez-nous pour un devis personnalisé pour le tournage vidéo.')">Demander un devis</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ APPROACH ═══ -->
+<section id="approach">
+  <div class="container">
+    <div class="approach-block reveal">
+      <p class="quote">
+        Zerosix ne se limite pas à créer un site ou publier du contenu.
+        Chaque élément est pensé pour <span class="highlight">améliorer votre image</span>,
+        capter l'attention et <span class="highlight">convertir vos visiteurs en clients</span>.
+      </p>
+      <p class="author">— L'approche Zerosix</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SUMMARY ═══ -->
+<section id="summary">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label" style="color:var(--gray-500);">Récapitulatif</div>
+      <h2 class="section-title" style="color:var(--white);">Votre<br>investissement</h2>
+      <p class="section-desc" style="color:var(--gray-400);margin-bottom:40px;">
+        <span class="serif" style="color:var(--gray-300);">Configurez votre offre ci-dessus — le total se met à jour en temps réel.</span>
+      </p>
+    </div>
+
+    <div class="summary-box reveal" id="summary-box">
+      <!-- Filled by JS -->
+    </div>
+
+    <div class="summary-note reveal">
+      Validité du devis : <strong>30 jours</strong><br>
+      Modalités de paiement à définir ensemble — possibilité de facilités.
+    </div>
+
+    <div class="cta-section reveal">
+      <a href="https://wa.me/+32465621194" target="_blank" class="cta-btn">
+        Accepter le devis
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer">
+  <div class="footer-brand">zerosix<span style="color:var(--green)">.</span></div>
+  <p>zerosix.be</p>
+  <div class="validity">Devis valable 30 jours — Avril 2026</div>
+</footer>
+
+<script>
+// ── Pack selection ──
+let selectedPack = null;
+
+function selectPack(card) {
+  document.querySelectorAll('.pack-card').forEach(c => {
+    c.classList.remove('selected', 'just-selected');
+  });
+
+  if (selectedPack === card.dataset.pack) {
+    selectedPack = null;
+  } else {
+    card.classList.add('selected', 'just-selected');
+    selectedPack = card.dataset.pack;
+    setTimeout(() => card.classList.remove('just-selected'), 600);
+  }
+
+  updateSummary();
+}
+
+// ── Summary update ──
+function updateSummary() {
+  const box = document.getElementById('summary-box');
+  const website = document.getElementById('toggle-website').checked;
+  const booking = document.getElementById('toggle-booking').checked;
+
+  const packNames = { essential: 'Essential', pro: 'Pro', premium: 'Premium' };
+  const packPrices = { essential: 349, pro: 549, premium: 849 };
+
+  let rows = '';
+  let totalUnique = 0;
+  let totalMensuel = 0;
+  let totalAnnuel = 0;
+
+  // ── Items section ──
+  rows += `<div class="summary-group-label">Détail de votre offre</div>`;
+
+  if (website) {
+    totalUnique += 799;
+    rows += `
+    <div class="summary-row">
+      <span class="label">Création de site web</span>
+      <span class="value">799€ <span class="freq">une fois</span></span>
+    </div>`;
+  }
+
+  if (booking) {
+    totalAnnuel += 349;
+    rows += `
+    <div class="summary-row">
+      <span class="label">Réservation en ligne</span>
+      <span class="value">349€ <span class="freq">/ an</span></span>
+    </div>`;
+  }
+
+  if (selectedPack) {
+    totalMensuel = packPrices[selectedPack];
+    rows += `
+    <div class="summary-row">
+      <span class="label">Pack ${packNames[selectedPack]} — réseaux sociaux</span>
+      <span class="value">${totalMensuel}€ <span class="freq">/ mois</span></span>
+    </div>`;
+  }
+
+  if (!website && !booking && !selectedPack) {
+    rows += `<div class="summary-empty">Sélectionnez vos services ci-dessus pour composer votre offre</div>`;
+  }
+
+  // ── Totals section ──
+  if (totalUnique > 0 || totalMensuel > 0 || totalAnnuel > 0) {
+    rows += `<div class="summary-divider"></div>`;
+    rows += `<div class="summary-total-grid">`;
+
+    if (totalUnique > 0) {
+      rows += `
+      <div class="summary-total-row main-total">
+        <span class="total-label">À payer au lancement<span class="total-sublabel">Paiement unique</span></span>
+        <span class="total-value">${totalUnique}€</span>
+      </div>`;
+    }
+
+  if (totalMensuel > 0) {
+    rows += `
+    <div class="summary-total-row">
+      <span class="total-label">Abonnement mensuel<span class="total-sublabel">Réseaux sociaux</span></span>
+      <span class="total-value">${totalMensuel}€<span class="freq" style="color:var(--gray-400);margin-left:4px">/ mois</span></span>
+    </div>`;
+  }
+
+  if (totalAnnuel > 0) {
+    rows += `
+    <div class="summary-total-row">
+      <span class="total-label">Abonnement annuel<span class="total-sublabel">Réservation en ligne</span></span>
+      <span class="total-value">${totalAnnuel}€<span class="freq" style="color:var(--gray-400);margin-left:4px">/ an</span></span>
+    </div>`;
+  }
+
+    rows += `</div>`;
+  }
+
+  box.innerHTML = rows;
+}
+
+// ── Scroll reveal ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Init summary
+updateSummary();
+</script>
+
+</body>
+</html>
