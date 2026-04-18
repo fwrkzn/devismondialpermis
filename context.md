@@ -40,7 +40,7 @@
 
 ## Fichiers du projet
 
-- `devis.html` — Devis interactif (page unique, HTML/CSS/JS, pas de dépendances)
+- `index.html` — Devis interactif (page unique, HTML/CSS/JS, pas de dépendances)
 
 ## Notes
 
